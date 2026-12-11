@@ -1,6 +1,6 @@
 'use strict';
 
-const CACHE = 'pixelranch-v2';
+const CACHE = 'pixelranch-v3';
 const FILES = [
   './',
   'index.html',
