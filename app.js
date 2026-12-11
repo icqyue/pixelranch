@@ -684,15 +684,17 @@ function connect() {
   };
 }
 
-setInterval(() => {
-  if (lastMsgAt && Date.now() - lastMsgAt > 15000) setConn(false, '重连中');
-}, 5000);
-
 /* ================= 启动 ================= */
 let mode = 'none';
 let bootTimer = null;
 let cloudTimer = null;
 let visBound = false;
+
+/* 只看门狗：仅本机直连（有 SSE 心跳）需要；云端模式是定时拉取，不能套用 */
+setInterval(() => {
+  if (mode !== 'local') return;
+  if (lastMsgAt && Date.now() - lastMsgAt > 15000) setConn(false, '重连中');
+}, 5000);
 
 function applySnapshot(snap, src) {
   if (!snap) return;
@@ -731,7 +733,13 @@ async function refreshCloud() {
     const snap = await Cloud.pull();
     applySnapshot(snap, 'cloud');
   } catch (e) {
-    setConn(true, '缓存');
+    const c = Cloud.loadCache();
+    let when = '';
+    if (c && c.at) {
+      const d = new Date(c.at);
+      when = ' ' + pad2(d.getHours()) + ':' + pad2(d.getMinutes());
+    }
+    setConn(true, '离线缓存' + when);
   }
 }
 
