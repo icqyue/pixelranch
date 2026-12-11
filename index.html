@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FFF6E4">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="PixelRanch">
+<meta name="format-detection" content="telephone=no">
+<title>PixelRanch</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-192.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header id="top">
+  <div class="brand"><span class="dotmark">🐾</span>PixelRanch</div>
+  <div id="conn">连接中</div>
+</header>
+
+<nav id="tabs">
+  <button data-tab="wage" class="on">工资</button>
+  <button data-tab="memo">备忘录</button>
+</nav>
+
+<main>
+  <!-- ============ 工资 ============ -->
+  <section id="tab-wage">
+    <div id="big" class="card">
+      <div class="big-head">
+        <span id="wWeekday">—</span>
+        <span class="badge" id="wStatus">—</span>
+        <span id="wToday">—</span>
+        <span id="wTarget"></span>
+      </div>
+      <div id="wNumWrap">
+        <span id="wCur">¥</span>
+        <span id="wNum">0.000</span>
+      </div>
+      <div class="bar"><i id="wBar"></i></div>
+      <div class="bar-foot">
+        <span id="wPct">0%</span>
+        <span id="wSeg"></span>
+      </div>
+    </div>
+
+    <div class="grid3">
+      <div><b id="wNormal">0.0</b><span>在岗 h</span></div>
+      <div><b id="wOt">0.0</b><span>加班 h</span></div>
+      <div><b id="wLeave">0.0</b><span>请假 h</span></div>
+    </div>
+
+    <div class="quick">
+      <button id="btnOt" class="ot">补报加班 +0.5 h</button>
+      <button id="btnLeave" class="leave">请假 −0.5 h</button>
+    </div>
+
+    <div class="totals">
+      <div>本月累计<b id="mSum">¥0.000</b></div>
+      <div>本年累计<b id="ySum">¥0.000</b></div>
+    </div>
+
+    <div class="sec-title">工资记录<span class="rline"></span></div>
+    <div id="rmodes">
+      <button data-rmode="day" class="on">按天</button>
+      <button data-rmode="month">按月</button>
+      <button data-rmode="year">按年</button>
+    </div>
+    <div id="rList"></div>
+  </section>
+
+  <!-- ============ 备忘录 ============ -->
+  <section id="tab-memo" hidden>
+    <div class="madd">
+      <input id="mText" placeholder="记一件事，回车添加…" maxlength="200" autocomplete="off">
+      <button id="mBtn">+</button>
+    </div>
+    <div id="mFilters">
+      <button data-mcat="all" class="on">全部</button>
+      <button data-mcat="work">工作</button>
+      <button data-mcat="life">生活</button>
+      <button data-mcat="family">家庭</button>
+      <button data-mcat="done">已完成</button>
+    </div>
+    <div id="mList"></div>
+  </section>
+
+  <div id="offline">
+    <b id="offlineTitle">连不上电脑</b><br>
+    <span id="offlineMsg">检查电脑上的 PixelRanch 是否在运行，以及手机和电脑是不是在同一个网络。</span>
+  </div>
+</main>
+
+<div id="sheetMask"></div>
+<div id="sheet"><div class="handle"></div><div id="sheetBody"></div></div>
+
+<div id="alert"><span class="ico">⏰</span><span class="txt" id="alertTxt"></span><span class="x" id="alertX">×</span></div>
+<div class="toast" id="toast"></div>
+
+<script src="crypto-js.js"></script>
+<script src="cloud-client.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
