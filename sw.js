@@ -1,11 +1,13 @@
 'use strict';
 
-const CACHE = 'pixelranch-v1';
+const CACHE = 'pixelranch-v2';
 const FILES = [
   './',
   'index.html',
   'app.js',
   'style.css',
+  'cloud-client.js',
+  'crypto-js.js',
   'manifest.webmanifest',
   'icon-192.png',
   'icon-512.png'
