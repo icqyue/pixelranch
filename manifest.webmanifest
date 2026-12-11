@@ -1,0 +1,17 @@
+{
+  "name": "PixelRanch 工资与备忘",
+  "short_name": "PixelRanch",
+  "description": "电脑上那套工资成长条的手机版：实时工资、记录表、工作备忘录",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#FFF6E4",
+  "theme_color": "#FFF6E4",
+  "lang": "zh-CN",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
